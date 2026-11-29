@@ -4,6 +4,7 @@ import android.Manifest;
 import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
@@ -43,9 +44,11 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import org.osmdroid.config.Configuration;
+import org.osmdroid.config.IConfigurationProvider;
 import org.osmdroid.events.MapEventsReceiver;
-import org.osmdroid.tileprovider.tilesource.TileSourceFactory;
+import org.osmdroid.tileprovider.tilesource.OnlineTileSourceBase;
 import org.osmdroid.util.GeoPoint;
+import org.osmdroid.util.MapTileIndex;
 import org.osmdroid.views.MapView;
 import org.osmdroid.views.overlay.MapEventsOverlay;
 import org.osmdroid.views.overlay.Marker;
@@ -66,7 +69,7 @@ import java.util.concurrent.Executors;
 
 public class MainActivity extends AppCompatActivity {
 
-    private static final String USER_AGENT_OSMDROID = "br.edu.aula.gpsmapas/1.0";
+    private static final String USER_AGENT_OSMDROID = "MeusLugaresApp/1.0 (br.edu.meuslugares)";
     private static final String STATE_CAMINHO_PENDENTE = "caminho_pendente";
     private static final String STATE_TIPO_PENDENTE = "tipo_pendente";
     private static final String STATE_LAT_SELECIONADA = "lat_selecionada";
@@ -163,11 +166,16 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        Configuration.getInstance().load(
-                getApplicationContext(),
-                getSharedPreferences("osmdroid_prefs", MODE_PRIVATE)
-        );
-        Configuration.getInstance().setUserAgentValue(USER_AGENT_OSMDROID);
+        SharedPreferences prefsOsmdroid = getSharedPreferences("osmdroid_prefs", MODE_PRIVATE);
+        File pastaOsmdroid = new File(getCacheDir(), "osmdroid");
+        File pastaTiles = new File(pastaOsmdroid, "tiles");
+        IConfigurationProvider config = Configuration.getInstance();
+        config.load(getApplicationContext(), prefsOsmdroid);
+        config.setOsmdroidBasePath(pastaOsmdroid);
+        config.setOsmdroidTileCache(pastaTiles);
+        config.getAdditionalHttpRequestProperties().clear();
+        config.setUserAgentValue(USER_AGENT_OSMDROID);
+        config.save(getApplicationContext(), prefsOsmdroid);
 
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
@@ -263,7 +271,23 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void configurarMapa() {
-        mapView.setTileSource(TileSourceFactory.MAPNIK);
+        OnlineTileSourceBase fonteMapa = new OnlineTileSourceBase(
+                "ArcGISWorldStreetMap",
+                0,
+                19,
+                256,
+                ".png",
+                new String[]{"https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/"}
+        ) {
+            @Override
+            public String getTileURLString(long pMapTileIndex) {
+                return getBaseUrl()
+                        + MapTileIndex.getZoom(pMapTileIndex) + "/"
+                        + MapTileIndex.getY(pMapTileIndex) + "/"
+                        + MapTileIndex.getX(pMapTileIndex);
+            }
+        };
+        mapView.setTileSource(fonteMapa);
         mapView.setMultiTouchControls(true);
         mapView.getController().setZoom(13.5);
         mapView.getController().setCenter(coordenadaSelecionada);

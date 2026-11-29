@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="cor_fundo_status">#1E2A38</color>
+    <color name="cor_texto_principal">#F5F5F5</color>
+    <color name="cor_texto_secundario">#BDBDBD</color>
+    <color name="cor_permissao_ok">#81C784</color>
+    <color name="cor_permissao_pendente">#EF9A9A</color>
+    <color name="cor_borda_miniatura">#333333</color>
+</resources>
