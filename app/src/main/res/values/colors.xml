@@ -2,4 +2,13 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="cor_primaria">#1976D2</color>
+    <color name="cor_fundo_status">#EEF4FB</color>
+    <color name="cor_texto_principal">#212121</color>
+    <color name="cor_texto_secundario">#616161</color>
+    <color name="cor_permissao_ok">#2E7D32</color>
+    <color name="cor_permissao_pendente">#C62828</color>
+    <color name="cor_borda_miniatura">#E0E0E0</color>
+    <color name="cor_circulo_preenchimento">#331976D2</color>
+    <color name="cor_circulo_borda">#CC1976D2</color>
 </resources>

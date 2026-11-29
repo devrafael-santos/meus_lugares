@@ -1,3 +1,32 @@
 <resources>
     <string name="app_name">Meus Lugares</string>
+    <string name="btn_onde_estou">Onde estou?</string>
+    <string name="btn_tirar_foto">Tirar Foto</string>
+    <string name="btn_gravar_video">Gravar Vídeo</string>
+    <string name="btn_buscar_cep">Buscar CEP</string>
+    <string name="titulo_lista_vazia">Nenhum lugar salvo ainda.\nUse o GPS ou toque no mapa e capture uma foto ou vídeo.</string>
+    <string name="hint_descricao">Descrição (ex.: Restaurante no Pelourinho)</string>
+    <string name="hint_cep">CEP (ex.: 40026010)</string>
+    <string name="hint_endereco">Endereço (preenchido pela ViaCEP)</string>
+    <string name="titulo_novo_lugar">Salvar lugar</string>
+    <string name="titulo_editar_lugar">Editar lugar</string>
+    <string name="acao_salvar">Salvar</string>
+    <string name="acao_cancelar">Cancelar</string>
+    <string name="acao_permitir">Permitir</string>
+    <string name="acao_abrir_configuracoes">Abrir Configurações</string>
+    <string name="acao_excluir">Excluir</string>
+    <string name="titulo_opcoes_lugar">Opções do lugar</string>
+    <string name="opcao_abrir_midia">Abrir foto/vídeo</string>
+    <string name="opcao_ver_mapa">Ver no mapa</string>
+    <string name="opcao_editar">Editar descrição/CEP</string>
+    <string name="opcao_excluir">Excluir</string>
+    <string name="titulo_confirmar_exclusao">Excluir lugar</string>
+    <string name="msg_confirmar_exclusao">Deseja excluir este lugar e apagar o arquivo de mídia?</string>
+    <string name="titulo_justificativa_camera">Permissão de Câmera</string>
+    <string name="msg_justificativa_camera">O aplicativo precisa da câmera para registrar fotos e vídeos dos lugares visitados.</string>
+    <string name="titulo_justificativa_gps">Permissão de Localização</string>
+    <string name="msg_justificativa_gps">O aplicativo precisa da localização para marcar onde você está no mapa e calcular a distância até cada lugar.</string>
+    <string name="titulo_permissao_negada">Permissão necessária</string>
+    <string name="msg_camera_negada_config">A permissão de câmera foi negada permanentemente. Abra as Configurações do aplicativo para habilitá-la.</string>
+    <string name="msg_gps_negado_config">A permissão de localização foi negada permanentemente. Abra as Configurações do aplicativo para habilitá-la.</string>
 </resources>
